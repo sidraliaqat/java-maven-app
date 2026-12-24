@@ -2,17 +2,17 @@ pipeline {
   agent any
   stages {
     stage('Build') {
-      steps { echo 'building the application...' }
-    }
-    stage('Test') {
       when {
         expression {
-          env.BRANCH_NAME == 'dev'
+          env.BUILD_NUMBER.toInteger() % 2 == 0
         }
       }
       steps {
-        echo 'testing the application...'
+        echo 'building the application...'
       }
+    }
+    stage('Test') {
+      steps { echo 'testing the application...' }
     }
     stage('Deploy') {
       steps { echo 'deploying the application...' }
